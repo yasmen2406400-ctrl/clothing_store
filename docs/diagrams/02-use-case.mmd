@@ -1,0 +1,50 @@
+flowchart LR
+  Guest(["Guest / Visitor"])
+  Customer(["Customer"])
+  Admin(["Administrator"])
+  Meteo(["Open-Meteo API"])
+
+  Customer -- "inherits" --> Guest
+
+  subgraph SYS["THREAD Clothing Management System"]
+    UC01(["UC-01: Browse & Search Catalog"])
+    UC02(["UC-02: View Details & Complete Look"])
+    UC03(["UC-03: Smart Size Finder"])
+    UC04(["UC-04: Submit Guest Contact"])
+    UC05(["UC-05: Track Order Publicly"])
+    UC06(["UC-06: Auth, Profile & Addresses"])
+    UC07(["UC-07: Cart, Wishlist & Promos"])
+    UC08(["UC-08: Checkout & Place Order"])
+    UC09(["UC-09: View My Orders & History"])
+    UC10(["UC-10: Manage Products & Tags"])
+    UC11(["UC-11: Manage Categories & Charts"])
+    UC12(["UC-12: Manage Orders & Customers"])
+    ADD01(["ADD-01: Weather-to-Wardrobe"])
+    ADD02(["ADD-02: Shop by Occasion & Style"])
+    ADD03(["ADD-03: Support Chat Thread"])
+    ADD04(["ADD-04: Touchless & Voice Shopping"])
+  end
+
+  Guest --- UC01
+  Guest --- UC02
+  Guest --- UC03
+  Guest --- UC04
+  Guest --- UC05
+  Guest --- ADD02
+
+  Customer --- UC06
+  Customer --- UC07
+  Customer --- UC08
+  Customer --- UC09
+  Customer --- ADD01
+  Customer --- ADD03
+  Customer --- ADD04
+
+  UC08 -. "<<include>>" .-> UC07
+  ADD04 -. "<<extend>>" .-> UC08
+
+  Admin --- UC10
+  Admin --- UC11
+  Admin --- UC12
+  Admin --- ADD03
+  ADD01 --- Meteo

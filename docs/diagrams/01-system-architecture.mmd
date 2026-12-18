@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph Client["Client Tier (Browser)"]
+    UI["Storefront & Admin UI\n(*.html, admin/*.html, style.css)"]
+    JS["CMS Core & Page Scripts\n(core.js, shop.js, checkout.js, admin.js)"]
+    ML["On-Device AI & Speech\n(touchless.js MediaPipe, MoveNet, Web Speech)"]
+  end
+
+  subgraph Server["Application Tier (Apache + PHP 8)"]
+    API["REST Endpoints\n(api/auth, account, products, categories,\ncart, wishlist, orders, chat, weather, occasions)"]
+    Core["Domain Services & Repositories\n(Auth, Catalog, CartService, OrderService,\nChatService, OccasionService, WeatherRecommendationService)"]
+    Strat["Strategy Rules & Client Adapter\n(WeatherRuleStrategy implementations,\nOpenMeteoClient)"]
+  end
+
+  subgraph Data["Data & External Tier"]
+    DB[("MySQL Server (InnoDB)\nDatabase: Clothing_store · 25 tables")]
+    Meteo["Open-Meteo APIs\n(Forecast & Geocoding JSON)"]
+  end
+
+  UI --> JS
+  ML --> JS
+  JS -- "HTTPS / HTTP JSON fetch\n(Same-origin Cookie: THREAD_SESS)" --> API
+  API --> Core
+  Core --> Strat
+  Core -- "PDO Prepared Statements\n(Singleton Database::getConnection)" --> DB
+  Strat -- "cURL / HTTP GET (4s/6s timeout)" --> Meteo

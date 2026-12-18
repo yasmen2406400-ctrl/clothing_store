@@ -1,0 +1,133 @@
+classDiagram
+  class Database {
+    -static ?PDO $instance
+    -__construct()
+    +getConnection(?array config) PDO
+    +resetConnection() void
+  }
+
+  class Auth {
+    -const LOCK_THRESHOLD = 5
+    -const LOCK_SECONDS = 30
+    -const MAX_PASSWORD_LEN = 128
+    +startSession() void
+    +sessionState(PDO pdo) array
+    +requireUser(PDO pdo, string msg) array
+    +requireAdmin(PDO pdo) array
+    +loginSession(array userRow) void
+    +logoutSession() void
+    +passwordIssues(string password) array
+    +normalizePhone(string phone) string
+    +isValidPhone(string phone) bool
+    +recordFailedLogin(PDO pdo, int uid, int attempts) void
+    +validateResetToken(PDO pdo, string token, bool forUpdate) array
+    +summaryPayload(array row) array
+  }
+
+  class Catalog {
+    +listProducts(PDO pdo, bool onlyActive) array
+    +getProductById(PDO pdo, int productId) ?array
+    -hydrateProducts(PDO pdo, array rows) array
+    +listCategories(PDO pdo) array
+    +slugify(string name) string
+    +isValidImageUrl(string url) bool
+    +categoryWallpapers(PDO pdo) array
+    +sizeCharts(PDO pdo) array
+    +unitPrice(float price, ?float salePrice) float
+  }
+
+  class CartService {
+    +const MAX_QTY = 10
+    +validateLine(PDO pdo, int pid, string color, string size, int qty) array
+    +addItem(PDO pdo, ?int uid, int pid, string color, string size, int qty) array
+    +mergeGuestCart(PDO pdo, int uid) void
+    +getCartSummary(PDO pdo, ?int uid) array
+    +evaluatePromo(PDO pdo, string code, float subtotal) array
+  }
+
+  class OrderService {
+    +const STATUSES
+    +nextStatuses(string status) array
+    +formatPaymentLabel(string method, ?string last4) string
+    +hydrateOrders(PDO pdo, array rows) array
+    +getById(PDO pdo, int orderId, ?int uid) ?array
+    +luhnValid(string digits) bool
+  }
+
+  class ChatService {
+    +const MAX_MESSAGE_LEN = 2000
+    +requireUser(PDO pdo) array
+    +requireAdmin(PDO pdo) array
+    +validateBody(string body) ?string
+    +getOrCreateConversation(PDO pdo, int uid) int
+    +fetchMessages(PDO pdo, int convId) array
+  }
+
+  class WeatherProviderInterface {
+    <<interface>>
+    +getCurrentWeather(float lat, float lon) array
+  }
+  class OpenMeteoClient {
+    -const WMO_LABELS
+    +getCurrentWeather(float lat, float lon) array
+    +searchCities(string query) array
+  }
+  class ProductWeatherRepositoryInterface {
+    <<interface>>
+    +getActiveInStockProducts() array
+  }
+  class WeatherRepository {
+    -PDO $pdo
+    +getActiveInStockProducts() array
+    +resolveCity(?string key) array
+    +listCities() array
+  }
+  class WeatherRecommendationService {
+    -WeatherProviderInterface $provider
+    -ProductWeatherRepositoryInterface $repository
+    -WeatherRuleStrategy[] $strategies
+    +recommendForCity(?string cityKey) array
+    +recommendForCoordinates(float lat, float lon, string label, ?string key) array
+  }
+  class WeatherRuleStrategy {
+    <<interface>>
+    +name() string
+    +label() string
+    +supports(float tempC, int code) bool
+    +select(array inStockProducts) array
+  }
+  class RainWeatherStrategy
+  class HotWeatherStrategy
+  class ColdWeatherStrategy
+  class MildWeatherStrategy
+
+  class OccasionRepositoryInterface {
+    <<interface>>
+    +listOccasions() array
+    +listStyles() array
+    +getAllActiveProducts() array
+    +getActiveProductsByOccasion(string slug) array
+    +getActiveProductsByStyle(string slug) array
+  }
+  class OccasionRepository {
+    -PDO $pdo
+  }
+  class OccasionService {
+    -OccasionRepositoryInterface $repo
+    +browse(array params) array
+  }
+
+  ChatService ..> Auth : delegates auth
+  WeatherProviderInterface <|.. OpenMeteoClient
+  ProductWeatherRepositoryInterface <|.. WeatherRepository
+  WeatherRepository ..> Catalog : loads active items
+  WeatherRecommendationService --> WeatherProviderInterface
+  WeatherRecommendationService --> ProductWeatherRepositoryInterface
+  WeatherRecommendationService o-- "1..*" WeatherRuleStrategy
+  WeatherRuleStrategy <|.. RainWeatherStrategy
+  WeatherRuleStrategy <|.. HotWeatherStrategy
+  WeatherRuleStrategy <|.. ColdWeatherStrategy
+  WeatherRuleStrategy <|.. MildWeatherStrategy
+  OccasionRepositoryInterface <|.. OccasionRepository
+  OccasionRepository ..> Catalog
+  OccasionService --> OccasionRepositoryInterface

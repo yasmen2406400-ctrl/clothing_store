@@ -1,0 +1,15 @@
+flowchart LR
+  Customer["Customer / Guest Browser<br/>(HTML/JS, MediaPipe & Web Speech)"]
+  Admin["Administrator Browser<br/>(Dashboard, Catalog & Support)"]
+  System(("THREAD Web System<br/>PHP 8 REST API + Storefront & Admin<br/>Boundary Only — No Internal Classes"))
+  OpenMeteo["Open-Meteo APIs<br/>(Forecast & Geocoding JSON)"]
+  MySQL[("MySQL Server (XAMPP)<br/>Clothing_store · 25 Tables")]
+
+  Customer -->|"Browse, Auth, Cart, Orders, Chat"| System
+  System -->|"Catalog, Order & Weather JSON"| Customer
+  Admin -->|"Product, Category, Order & Chat Updates"| System
+  System -->|"Analytics, Stock & Support Threads"| Admin
+  System -->|"Lat/Lon & City Query (HTTPS)"| OpenMeteo
+  OpenMeteo -->|"Current Temp, WMO Code & Cities"| System
+  System -->|"PDO Prepared SQL Queries"| MySQL
+  MySQL -->|"Transactional Rows & Stock"| System

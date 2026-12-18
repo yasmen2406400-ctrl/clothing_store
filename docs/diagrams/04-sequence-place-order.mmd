@@ -1,0 +1,36 @@
+sequenceDiagram
+  actor C as Customer Browser
+  participant J as checkout.js / touchless.js
+  participant API as api/orders/create.php
+  participant AC as Auth / CartService / OrderService
+  participant DB as MySQL PDO (Clothing_store)
+
+  C->>J: Activate Place Order
+  alt Touchless active
+    J->>C: Open Summary Modal (Voice / 3s Thumbs-Up)
+    C->>J: Say "Confirm my order" OR hold Thumbs-Up 3s
+  end
+  J->>API: POST JSON {payment_method, address_id/address, card, promo_code}
+  API->>AC: Auth::requireUser(pdo)
+  alt Unauthenticated or restricted
+    AC-->>API: terminates HTTP 401
+  end
+  API->>API: Validate payment_method in [cod, card]
+  alt instapay or invalid card
+    API-->>J: HTTP 422 / 402 error (no DB write)
+  end
+  API->>DB: BEGIN TRANSACTION
+  API->>DB: SELECT cart_items JOIN products FOR UPDATE
+  API->>DB: SELECT stock FROM product_sizes FOR UPDATE
+  alt Cart empty or stock insufficient or inactive
+    API->>DB: ROLLBACK
+    API-->>J: HTTP 400 / 409 error
+  else Stock sufficient
+    API->>AC: Catalog::unitPrice() & CartService::evaluatePromo()
+    API->>DB: INSERT orders, order_items, order_status_history
+    API->>DB: UPDATE product_sizes SET stock = stock - qty
+    API->>DB: DELETE FROM cart_items WHERE user_id = ?
+    API->>DB: COMMIT
+    API-->>J: HTTP 201 {ok: true, order}
+    J->>C: Redirect order-confirmation.html?id=XXXX
+  end

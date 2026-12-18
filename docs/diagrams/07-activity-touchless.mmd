@@ -1,0 +1,20 @@
+flowchart TD
+  Frame([Animation Frame / Ready Video]) --> Light["Sample 48x36 Canvas Luma & StdDev"]
+  Light --> Hand{"Landmarks detected?"}
+  Hand -- "No" --> Grace{"Active Hold within\n320ms Grace?"}
+  Grace -- "Yes" --> KeepHold["Keep hold timer + Show Recovering status"] --> Frame
+  Grace -- "No" --> Reset["Reset holds & after 3s warn No hand detected"] --> Frame
+  Hand -- "Yes" --> Scale["Compute Hand Scale & Score >= 0.52 Filter"]
+  Scale --> PinchCheck["Normalized Pinch Ratio (enter < 0.36 / exit > 0.48)"]
+  PinchCheck --> Pointer{"Pointing_Up or Pinch?"}
+  Pointer -- "Yes" --> Move["Map [0.10..0.90] + Adaptive EMA Pointer"]
+  Pointer -- "No" --> SwipeCheck
+  Move --> SwipeCheck
+  SwipeCheck --> Palm{"Open_Palm & not Pinch?"}
+  Palm -- "Yes" --> Scroll["Continuous Dead-Zone + EMA + +/-85px Scroll / Swipe Velocity"] --> Frame
+  Palm -- "No" --> Hold["Accumulate 1s Hold (or 3s Checkout Confirm) + 140ms anti-flicker"]
+  Hold --> Cooldown{"Elapsed >= Required Hold\nand Not in Cooldown?"}
+  Cooldown -- "Yes" --> Safe{"Safe target (not delete/auto-submit)?"}
+  Safe -- "Yes" --> Fire["Execute Action + Flash Badge + Start 1150ms Cooldown"] --> Frame
+  Safe -- "No" --> Block["Safety Lock Toast"] --> Frame
+  Cooldown -- "No" --> Frame

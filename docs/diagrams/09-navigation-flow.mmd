@@ -1,0 +1,28 @@
+flowchart LR
+  Home["index.html\nHome + Weather"] --> Shop["shop.html\nCatalog Filters"]
+  Home --> Side["Side Drawer Menu\n(Occasions, Weather, Touchless,\nRegulations, About, Contact)"]
+  Home --> Wish["wishlist.html"]
+  Home --> Cart["cart.html"]
+  Home --> Auth["login.html / register.html"]
+
+  Side --> Occ["occasions.html"]
+  Side --> TL["touchless.html"]
+  Side --> Contact["contact.html\n(Chat / Guest Form)"]
+  Side --> Track["track-order.html"]
+
+  Shop --> Prod["product.html?id=X\n(+ Smart Size Finder &\nComplete the Look)"]
+  Occ --> Prod
+  Wish --> Prod
+  Prod --> Cart
+
+  Auth --> Forgot["forgot-password.html"] --> Reset["reset-password.html"]
+  Auth --> Account["account.html\n(Profile, Addresses, Password)"]
+  Account --> Orders["orders.html"] --> Order["order.html?id=XXXX"]
+
+  Cart --> Checkout["checkout.html\n(+ Touchless Modal)"] --> Conf["order-confirmation.html?id=XXXX"] --> Order
+
+  Auth -- "role === 'admin'" --> AdmDash["admin/index.html\nDashboard"]
+  AdmDash --> AdmProd["admin/products.html\n(+ Categories & Size Charts)"]
+  AdmDash --> AdmOrd["admin/orders.html"]
+  AdmDash --> AdmCust["admin/customers.html"]
+  AdmDash --> AdmMsg["admin/messages.html"]

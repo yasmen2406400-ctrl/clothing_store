@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor U as Visitor
+  participant JS as auth.js / core.js
+  participant API as api/auth/login.php
+  participant Auth as Auth & CartService
+  participant DB as MySQL (users, cart_items)
+
+  U->>JS: Submit email & password
+  JS->>API: POST {email, password}
+  API->>DB: SELECT user + failed_login_attempts + lock_remaining
+  alt lock_remaining > 0
+    API-->>JS: HTTP 429 "Try again in N seconds"
+  else Invalid credentials
+    API->>Auth: recordFailedLogin (5 fails -> 30s lock)
+    API-->>JS: HTTP 401 "Incorrect email or password"
+  else Status = restricted
+    API-->>JS: HTTP 403 "Account restricted"
+  else Verified
+    API->>DB: Reset failed_login_attempts = 0
+    API->>Auth: loginSession() -> session_regenerate_id(true)
+    API->>Auth: mergeGuestCart(pdo, userId)
+    Auth->>DB: INSERT/UPDATE cart_items cleanly
+    API-->>JS: HTTP 200 {ok: true, user}
+  end

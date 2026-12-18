@@ -1,0 +1,16 @@
+flowchart TD
+  Start([Start on checkout.html]) --> Pre["Pre-fill default address & COD"]
+  Pre --> Val{"Client form & card valid?"}
+  Val -- "No" --> Fix["Highlight invalid fields & focus first error"]
+  Fix --> Val
+  Val -- "Yes" --> TL{"Touchless controller active?"}
+  TL -- "No" --> Submit["POST api/orders/create.php"]
+  TL -- "Yes" --> Modal["Open Confirmation Modal + Start Voice (15s)"]
+  Modal --> Confirm{"Confirmed once via Voice\nor 3s Thumbs Up?"}
+  Confirm -- "Cancel" --> EndCancel([Return to checkout.html])
+  Confirm -- "Yes (single-flight lock)" --> Submit
+  Submit --> Tx["Begin Tx + FOR UPDATE Stock Lock"]
+  Tx --> Ok{"Session, Payment & Stock Valid?"}
+  Ok -- "No" --> RB["ROLLBACK + Show HTTP 401/402/409/422"] --> EndCancel
+  Ok -- "Yes" --> Commit["INSERT order/items/history, deduct stock, clear cart, COMMIT"]
+  Commit --> Redirect["Redirect order-confirmation.html?id=XXXX"] --> Done([End])
