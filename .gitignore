@@ -1,0 +1,14 @@
+# Secrets and local environment config
+config/config.php
+.env
+
+# Runtime logs and temporary files
+storage/logs/*.log
+!storage/logs/.gitkeep
+
+# OS / IDE / Dependencies
+vendor/
+node_modules/
+.DS_Store
+Thumbs.db
+*.lnk
