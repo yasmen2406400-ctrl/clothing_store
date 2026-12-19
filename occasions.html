@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop by Occasion · THREAD</title>
+<meta name="description" content="Browse outfits by occasion and style at THREAD.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1A1A'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=4.1">
+</head>
+<body data-page="occasions" data-require="" data-base="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="promo-bar">Free shipping over EGP 1,500 · Use code <b>WELCOME10</b> for 10% off your first order</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-row">
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="logo" href="index.html" data-req="UFR-01"><span class="logo-mark">T</span>THREAD</a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation" data-req="NFR-13">
+      <a href="index.html" class="">Home</a> <a href="shop.html" class="">Shop</a> <a href="wishlist.html" class="">Wishlist</a> <button class="icon-btn side-menu-btn" type="button" aria-label="Open side menu" title="More pages">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-auth-mobile" data-auth-links></div>
+      </nav>
+
+    <form class="header-search" action="shop.html" method="get" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Search products" aria-label="Search products">
+    </form>
+
+    <div class="nav-actions">
+      <div class="auth-links" data-auth-links></div>
+      <a class="icon-btn cart-btn" href="cart.html" aria-label="Shopping cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span>
+      </a>
+      <button class="icon-btn side-menu-btn mobile-side-btn" type="button" aria-label="Open side menu" title="More pages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="container page-head">
+  <div class="crumbs"><a href="index.html">Home</a> / Shop by Occasion</div>
+  <span class="eyebrow">Curated Wardrobes</span>
+  <h1 id="occTitle">Shop by Occasion &amp; Style</h1>
+  <p class="muted" id="occSub">Choose an occasion or style below to explore curated, active pieces ready to wear.</p>
+</div>
+
+<div class="container occ-picker-section">
+  <div class="occ-group-head">
+    <h2 style="font-size:1.15rem;margin:0">Browse by Occasion</h2>
+    <button type="button" class="link-btn small" id="clearBrowseSelection" hidden>Show all occasions &amp; styles</button>
+  </div>
+  <div class="occ-cards" id="occasionCards" role="group" aria-label="Browse by Occasion"></div>
+
+  <div class="occ-group-head">
+    <h2 style="font-size:1.15rem;margin:0">Browse by Style</h2>
+  </div>
+  <div class="occ-cards" id="styleCards" role="group" aria-label="Browse by Style"></div>
+</div>
+
+<div class="container shop-layout" style="padding-bottom:64px">
+  <aside class="filters" id="occFilters" aria-label="Filter results">
+    <div class="row between" style="margin-bottom:14px"><b>Filters</b><button class="link-btn small" id="occResetFilters" type="button">Reset all</button></div>
+
+    <h3>Category</h3>
+    <div id="occFilterCats"></div>
+
+    <h3>Size</h3>
+    <div class="chips" id="occFilterSizes"></div>
+
+    <h3>Colour</h3>
+    <div class="swatches" id="occFilterColors"></div>
+
+    <h3>Price (EGP)</h3>
+    <div class="price-row">
+      <input type="number" id="occMinPrice" min="0" placeholder="Min" aria-label="Minimum price">
+      <span>–</span>
+      <input type="number" id="occMaxPrice" min="0" placeholder="Max" aria-label="Maximum price">
+    </div>
+
+    <button class="btn dark block filter-toggle" id="occCloseFilters" type="button" style="margin-top:18px">Show results</button>
+  </aside>
+
+  <section>
+    <div id="occError"></div>
+    <div class="toolbar">
+      <button class="btn ghost small filter-toggle" id="occOpenFilters" type="button">☰ Filters</button>
+      <span class="muted small" id="occResultCount" aria-live="polite">Loading…</span>
+      <div class="row gap" style="margin-left:auto">
+        <label for="occSort" class="small muted" style="margin:0">Sort by</label>
+        <select id="occSort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to high</option>
+          <option value="price-desc">Price: High to low</option>
+          <option value="newest">Newest arrivals</option>
+        </select>
+      </div>
+    </div>
+    <div class="pgrid" id="occGrid"></div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="index.html"><span class="logo-mark">T</span>THREAD</a>
+      <p class="muted">Everyday clothing, sized right and styled together.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="shop.html">All products</a>
+      <a href="occasions.html">Shop by Occasion</a>
+      <a href="shop.html?cat=Tops">Tops</a>
+      <a href="shop.html?cat=Bottoms">Bottoms</a>
+      <a href="shop.html?cat=Outerwear">Outerwear</a>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <a href="account.html">My account</a>
+      <a href="orders.html">My orders</a>
+      <a href="track-order.html">Track your order</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h4>Information</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="regulations.html">Shopping Regulations</a>
+      <a href="account.html">Profile</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 THREAD · Clothing Management System</span>
+    <span class="muted">Everyday pieces sized right.</span>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="assets/js/core.js?v=4.1"></script>
+<script src="assets/js/occasions.js?v=4.1"></script>
+</body>
+</html>

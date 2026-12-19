@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · THREAD</title>
+<meta name="description" content="THREAD – Clothing Management System">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1A1A'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=4.1">
+<script>try{document.documentElement.classList.add(sessionStorage.getItem('thread_auth_user')?'cms-has-cached-auth':'cms-auth-pending');}catch(e){}</script>
+</head>
+<body data-page="home" data-require="" data-base="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="promo-bar" data-req="UFR-02">Free shipping over EGP 1,500 · Use code <b>WELCOME10</b> for 10% off your first order</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-row">
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="logo" href="index.html" data-req="UFR-01"><span class="logo-mark">T</span>THREAD</a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation" data-req="NFR-13">
+      <a href="index.html" class="active" >Home</a> <a href="shop.html" class="" >Shop</a> <a href="wishlist.html" class="" >Wishlist</a> <button class="icon-btn side-menu-btn" type="button" aria-label="Open side menu" title="More pages">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-auth-mobile" data-auth-links></div>
+      </nav>
+
+    <form class="header-search" action="shop.html" method="get" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Search products" aria-label="Search products">
+    </form>
+
+    <div class="nav-actions">
+      <div class="auth-links" data-auth-links></div>
+      <a class="icon-btn cart-btn" href="cart.html" aria-label="Shopping cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span>
+      </a>
+      <button class="icon-btn side-menu-btn mobile-side-btn" type="button" aria-label="Open side menu" title="More pages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">New season · Autumn 2026</span>
+      <h1>Clothes that fit <em>right</em> and look right together.</h1>
+      <p class="lead">Shop everyday essentials, let our Smart Size Finder pick your size, and complete your outfit in one click.</p>
+      <div class="row gap wrap">
+        <a class="btn primary" href="shop.html" data-req="UFR-03">Shop the collection</a>
+        <a class="btn ghost" href="shop.html?sale=1">See offers</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>16+</b><span>Everyday pieces</span></div>
+        <div><b>2 min</b><span>To find your size</span></div>
+        <div><b>Free</b><span>Shipping over EGP 1,500</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="assets/images/hero-store.jpg" alt="Thread boutique interior" class="hero-img" loading="eager" width="627" height="350">
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">Browse</span><h2>Shop by category</h2></div></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">Hand-picked</span><h2>Featured products</h2></div><a class="link-plain" href="shop.html">Shop all →</a></div>
+    <div class="pgrid" id="featured" data-req="UFR-02"></div>
+  </div>
+</section>
+
+<section class="section alt" id="weather">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Weather-to-Wardrobe</span>
+        <h2 id="weatherHeadline">Dressed for today’s weather</h2>
+      </div>
+      <div class="weather-controls">
+        <div class="weather-search-wrap">
+          <input type="search" id="weatherSearch" placeholder="Search city worldwide (e.g. New York, Dubai)…" autocomplete="off" aria-label="Search city worldwide">
+          <div class="weather-suggestions" id="weatherSuggestions" role="listbox" hidden></div>
+        </div>
+        <select id="weatherCity" aria-label="Select Egyptian city">
+          <option value="cairo">Cairo</option>
+          <option value="alexandria">Alexandria</option>
+          <option value="giza">Giza</option>
+          <option value="sharm">Sharm El Sheikh</option>
+          <option value="hurghada">Hurghada</option>
+          <option value="luxor">Luxor</option>
+          <option value="aswan">Aswan</option>
+          <option value="mansoura">Mansoura</option>
+        </select>
+        <button type="button" class="btn ghost small" id="weatherGeoBtn">Use my location</button>
+      </div>
+    </div>
+    <div id="weatherBar" class="weather-bar">
+      <div class="muted small">Checking today’s forecast…</div>
+    </div>
+    <div id="weatherNotice"></div>
+    <div class="pgrid" id="weatherProducts"></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="promo-banner" data-req="UFR-02" data-welcome-banner>
+      <div>
+        <span class="eyebrow">Welcome offer</span>
+        <h2>10% off your first order</h2>
+        <p data-welcome-copy>Create an account, add something you love and apply the code at checkout. Free delivery when you spend over EGP 1,500.</p>
+        <span class="code">WELCOME10</span><br data-guest-only>
+        <a class="btn primary" href="register.html" data-guest-only>Create an account</a>
+      </div>
+      <div id="promoArt" aria-hidden="true" style="display:flex;justify-content:center;gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">On offer</span><h2>Current promotions</h2></div></div>
+    <div class="pgrid" id="sale"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">Why THREAD</span><h2>Shopping that does the thinking</h2></div></div>
+    <div class="feature-row">
+      <a class="feature feature-link" href="product.html?id=2#size-finder"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg></div><h3>Smart Size Finder</h3><p>Enter your weight in kilograms (kg) and body measurements — we compare them with each product's size chart to find your best fit.</p><span class="feature-cta">Try it →</span></a>
+      <a class="feature feature-link" href="product.html?id=9#complete-look"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Complete the Look</h3><p>Every product page suggests matching pieces by category, colour and style, with the combined outfit price.</p><span class="feature-cta">See an example →</span></a>
+      <a class="feature feature-link" href="track-order.html"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Track every order</h3><p>Follow your parcel from "Pending" to "Delivered" with live status updates and tracking numbers.</p><span class="feature-cta">Track an order →</span></a>
+    </div>  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="index.html"><span class="logo-mark">T</span>THREAD</a>
+      <p class="muted">Everyday clothing, sized right and styled together.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="shop.html">All products</a>
+      <a href="shop.html?cat=Tops">Tops</a>
+      <a href="shop.html?cat=Bottoms">Bottoms</a>
+      <a href="shop.html?cat=Outerwear">Outerwear</a>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <a href="account.html">My account</a>
+      <a href="orders.html">My orders</a>
+      <a href="track-order.html">Track your order</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h4>Information</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="regulations.html">Shopping Regulations</a>
+      <a href="account.html">Profile</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 THREAD · Clothing Management System</span>
+    <span class="muted">Demo data is stored in your browser only.</span>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="assets/js/core.js?v=4.1"></script>
+<script src="assets/js/home.js?v=4.1"></script>
+</body>
+</html>
